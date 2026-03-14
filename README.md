@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Guruji Lifestyle & Wellness Coach Landing Page
 
-## Getting Started
+Premium single-page landing website for **Guruji Lifestyle & Wellness Coach**, built with Next.js App Router, TypeScript, Tailwind CSS, and lightweight motion effects.
 
-First, run the development server:
+## Tech Stack
+
+- **Framework:** Next.js 14 (App Router)
+- **Language:** TypeScript (strict mode)
+- **Styling:** Tailwind CSS + custom theme tokens
+- **UI primitives:** local `components/ui` (shadcn-style)
+- **Animation:** Framer Motion
+- **Icons:** Lucide React
+
+## Project Structure
+
+```text
+app/
+	layout.tsx                 # Global layout, fonts, metadata
+	page.tsx                   # Home page section composition
+	globals.css                # Theme variables and utility classes
+
+components/
+	sections/                  # Landing page sections
+	shared/                    # Reusable section wrappers/placeholders/motion helpers
+	ui/                        # Button, Card, Badge, Separator, etc.
+
+lib/
+	constants.ts               # Main editable content source (copy, product data, badges)
+	utils.ts                   # Utility helpers
+
+public/images/               # Product and QR image assets
+```
+
+## Page Composition
+
+`app/page.tsx` renders sections in this order:
+
+1. Hero
+2. About / Credibility
+3. Free Zoom Sessions
+4. Transformations
+5. Products
+6. Community QR Codes
+7. Footer
+
+## Quick Start
+
+### 1) Install dependencies
+
+```bash
+npm install
+```
+
+### 2) Start dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3) Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Where to Edit Content
 
-To learn more about Next.js, take a look at the following resources:
+Most business/content updates can be done in one file:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `lib/constants.ts`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This includes:
+- Brand name/tagline and hero copy
+- About section text and trust badges
+- Session timings and learning chips
+- Transformation cards
+- Product cards (name, variant, description, image path)
+- Footer trust items
 
-## Deploy on Vercel
+## Images & Assets
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Product and QR assets live in `public/images`.
+- Product cards reference those images through `imageSrc` values in `lib/constants.ts`.
+- App uses Next `Image` with `images.unoptimized: true` in `next.config.js`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Styling Notes
+
+- Theme tokens and base colors are in:
+	- `app/globals.css`
+	- `tailwind.config.ts`
+- Fonts are configured in `app/layout.tsx`:
+	- `Cormorant Garamond` (display)
+	- `Manrope` (body)
+
+## Scripts
+
+- `npm run dev` — start local development server
+- `npm run build` — create production build
+- `npm run start` — run production server
+- `npm run lint` — run ESLint checks
+
+## Troubleshooting
+
+- If `npm run dev` fails initially, run `npm install` first.
+- If images do not appear, verify the file names in `public/images` exactly match `imageSrc` values (case-sensitive).
+
+## Notes
+
+- Metadata title/description can be updated in `app/layout.tsx`.
+- Default CTA WhatsApp link is currently a placeholder (`#whatsapp-link`) in `lib/constants.ts`.

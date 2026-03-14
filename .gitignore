@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local/project-specific artifacts
+dev-server.log
+temp-guruji/
+priyanshu-skills/
+docs/superpowers/
+images/
