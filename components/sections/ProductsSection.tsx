@@ -3,7 +3,7 @@ import { PlaceholderImage } from "@/components/shared/placeholder-image";
 import { SectionShell } from "@/components/shared/section-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { products } from "@/lib/constants";
+import { brand, products } from "@/lib/constants";
 
 export function ProductsSection() {
   return (
@@ -35,7 +35,9 @@ export function ProductsSection() {
                       {product.description}
                     </p>
                   </div>
-                  <Button className="mt-6 w-full">Enquire Now</Button>
+                  <a href={brand.whatsappHref} className="mt-6 block">
+                    <Button className="w-full">Enquire Now</Button>
+                  </a>
                 </CardContent>
               </Card>
             </MotionReveal>

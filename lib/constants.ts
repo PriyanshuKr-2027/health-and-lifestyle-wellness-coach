@@ -4,7 +4,7 @@ export const brand = {
   credibility: "Roz Free Zoom Sessions - FSSAI Licensed - Herbalife Authorized",
   scrollHint: "Scroll karo, jaano kaise badlegi zindagi",
   heroBadge: "100% Free Guidance",
-  whatsappHref: "#whatsapp-link",
+  whatsappHref: "https://whatsapp.com/channel/0029VbBbT0mKrWQvkMzT4q3W",
 };
 
 export const aboutCopy = {
